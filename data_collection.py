@@ -1,6 +1,7 @@
 import pygame as py
 import pandas as pd
 
+from pathlib import Path
 from grid import Grid
 
 class DataCollection:
@@ -13,16 +14,15 @@ class DataCollection:
         # read data.csv if available
         self.header = [i for i in range(0,256)] + ['number']
         try:
-            self.df = pd.read_csv("data.csv")
+            self.df = pd.read_csv("test/data.csv")
             self.df.columns = self.header
         except:
-            
+            Path("test").mkdir(exist_ok=True)
             self.df = pd.DataFrame(columns=self.header)
 
         self.data = []
 
-        self.number = 0
-
+        self.selected_number = 0
     
     def save(self):
         # new temporary data frame
@@ -30,7 +30,7 @@ class DataCollection:
         # merge with the main data frame
         self.df = pd.concat([self.df, df], ignore_index=True)
 
-        self.df.to_csv("data.csv", index=False)
+        self.df.to_csv("test/data.csv", index=False)
 
     
     def mainloop(self):
@@ -39,7 +39,7 @@ class DataCollection:
 
         while self.run:
             mouse_pos = py.mouse.get_pos()
-            py.display.set_caption("Number: "+str(self.number))
+            py.display.set_caption("Number: "+str(self.selected_number) + "  Current: " + str(len(self.data)))
             for event in py.event.get():
                 if event.type == py.QUIT:
                     self.run = False
@@ -54,17 +54,23 @@ class DataCollection:
                         self.data = []
                         self.grid.reset()
                     if event.key == py.K_w:
-                        row = list(self.grid.grid.flatten()) + [self.number]
+                        row = list(self.grid.getGrid(flatten=True,centered=True,reset=False)) + [self.selected_number]
                         self.data.append(row)
-                        self.grid.reset()
                     
                     if py.K_0 <= event.key <= py.K_9:
-                        self.number = event.key-py.K_0
+                        self.selected_number = event.key-py.K_0
+                        self.data = []
+                    
+                    if event.key == py.K_e:
+                        self.grid.setGrid(self.grid.center())
                     
             
             if py.mouse.get_pressed()[0]:
                 pos = self.grid.getPosition(*mouse_pos)
                 self.grid.setValue(pos, 1)
+            if py.mouse.get_pressed()[2]:
+                pos = self.grid.getPosition(*mouse_pos)
+                self.grid.setValue(pos, 0)
 
             self.screen.fill((255,255,255))
             self.grid.draw()

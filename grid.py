@@ -39,22 +39,45 @@ class Grid:
     def reset(self):
         self.__grid = np.zeros((self.row, self.col), dtype=np.int16)
     
-    def center(self):
-        coord = np.argwhere(self.__grid > 0)
-        if coord.size == 0:
-            return
+    def center(self, grid=None):
+        if grid is None:
+            grid = self.__grid
+        coord = np.argwhere(grid > 0)
+        if coord.size == 0: # returns original grid
+            return grid 
         
         y_min, x_min = coord.min(axis=0)
         y_max, x_max = coord.max(axis=0)
 
-        digit = self.__grid[y_min:y_max+1, x_min:x_max+1]
+        digit = grid[y_min:y_max+1, x_min:x_max+1]
 
-        H,W = self.__grid.shape
+        H,W = grid.shape
         h,w = digit.shape
 
         y_offset = (H-h)//2
         x_offset = (W-w)//2
 
-        self.reset()
+        new_grid = np.zeros((self.row, self.col), dtype=grid.dtype)
+        new_grid[y_offset:y_offset+h, x_offset:x_offset+w] = digit
+        
+        return new_grid
+    
+    # 16x16 only
+    def setGrid(self, new_grid):
+        if self.__grid.shape == new_grid.shape:
+            self.__grid = new_grid
 
-        self.__grid[y_offset:y_offset+h, x_offset:x_offset+w] = digit
+    # reutrns 16x16 only
+    def getGrid(self, flatten=False, centered=False, reset=False):
+        output = self.__grid.copy()
+        
+        if centered:
+            output = self.center(grid=output, output=True)
+        
+        if flatten:
+            output = output.flatten()
+        
+        if reset:
+            self.reset() # resets self.__grid
+
+        return output
