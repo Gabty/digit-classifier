@@ -54,7 +54,7 @@ class DataCollection:
                         self.data = []
                         self.grid.reset()
                     if event.key == py.K_w:
-                        row = list(self.grid.getGrid(flatten=True,centered=True,reset=False)) + [self.selected_number]
+                        row = list(self.grid.getGrid(flatten=True,centered=True,reset=True)) + [self.selected_number]
                         self.data.append(row)
                     
                     if py.K_0 <= event.key <= py.K_9:

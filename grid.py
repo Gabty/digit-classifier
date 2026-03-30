@@ -34,7 +34,8 @@ class Grid:
         return (row, col)
 
     def setValue(self, position, value):
-        self.__grid[*position] = value
+        if 0 <= position[0] < self.row and 0 <= position[1] < self.col:
+            self.__grid[*position] = value
     
     def reset(self):
         self.__grid = np.zeros((self.row, self.col), dtype=np.int16)
@@ -72,7 +73,7 @@ class Grid:
         output = self.__grid.copy()
         
         if centered:
-            output = self.center(grid=output, output=True)
+            output = self.center(grid=output)
         
         if flatten:
             output = output.flatten()
