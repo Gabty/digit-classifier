@@ -3,5 +3,6 @@ Lib
 Scripts
 share
 test
+model
 pyvenv.cfg
 __pycache__
