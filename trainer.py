@@ -192,4 +192,4 @@ print(pred)
 # make a path
 Path("model").mkdir(exist_ok=True)
 # save
-joblib.dump({"scaler": scaler, "pca": pca, "model": model, "feature": feature}, "model/model.pkl")
+joblib.dump({"scaler": scaler, "pca": pca, "model": model, "feature": df.columns[:-1]}, "model/model.pkl")
