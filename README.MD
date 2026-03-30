@@ -8,8 +8,8 @@ Users can create their own dataset and train a model to make predictions.
 3. Run main.py
 ## How to create a dataset
 1. Run the data_collection.py
-2. Press any key from 0 to 9 to select number
-3. Draw the digit in the 16x16 grid
+2. Press any key between 0 to 9 to select number
+3. Draw a digit in the 16x16 grid
 4. Press W to add data
 5. Press Q to save all data as CSV
 ## How to train a model
