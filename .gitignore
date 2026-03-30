@@ -1,5 +1,7 @@
 Include
 Lib
 Scripts
+share
+test
 pyvenv.cfg
 __pycache__
